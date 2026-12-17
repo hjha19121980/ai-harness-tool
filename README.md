@@ -1,6 +1,6 @@
 # AI harness tool
 
-An Angular front end for the **AI harness tool – Rapid Prototype** flow: a six-step guided wizard that takes a user from source material to a reviewed, hand-off-ready prototype. The screens are built from `AI harness tool 1.pptx` and branded with the Capgemini logo (`public/images/capgeminiBlue.svg`).
+An Angular front end for the **AI harness tool – Rapid Prototype** flow: a six-step guided wizard that takes a user from source material to a reviewed, hand-off-ready prototype.
 
 > This is a UI prototype. Nothing is sent to a backend: uploads are not stored, the build is simulated, and all state lives in memory (it resets on page reload).
 
@@ -53,7 +53,7 @@ src/
     shared/
       icon.ts             Inline SVG icon set
       tech-logo.ts        Framework marks for the Tech stack screen
-public/images/            Logo
+public/images/            Static images (logo)
 ```
 
 Built with Angular (standalone components, signals, zoneless change detection) and SCSS. Fonts (Inter, Source Serif 4) load from Google Fonts.
@@ -71,4 +71,3 @@ The shell reads the signed-in user from `Auth.user`. Until a login screen exists
 - No backend: file uploads, the Figma/app URLs, the build and the chat replies are simulated.
 - No route guard yet, so every page is reachable without signing in.
 - The sidebar's Help & guidance, Settings, Share and notification controls are visual only.
-- The blue Capgemini logo has low contrast on the dark navy sidebar.
