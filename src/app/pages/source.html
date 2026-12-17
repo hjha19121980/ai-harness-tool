@@ -1,0 +1,92 @@
+<section class="card">
+  <div class="card-head">
+    <span class="num">01</span>
+    <div>
+      <h2>Choose a source</h2>
+      <p>Add the material that best describes the interface you want to build.</p>
+    </div>
+  </div>
+
+  <div class="options" role="radiogroup" aria-label="Source type">
+    @for (o of options; track o.type) {
+      <button type="button" class="option" role="radio" [class.selected]="type() === o.type"
+              [attr.aria-checked]="type() === o.type" (click)="select(o.type)">
+        <span class="ico"><app-icon [name]="o.icon" /></span>
+        <span>
+          <h3>{{ o.title }}</h3>
+          <p>{{ o.desc }}</p>
+        </span>
+        @if (type() === o.type) { <span class="tick"><app-icon name="check" [size]="14" /></span> }
+      </button>
+    }
+  </div>
+
+  @switch (type()) {
+    @case ('figma') {
+      <div class="panel field">
+        <label class="field-label" for="figma">Figma file or frame URL</label>
+        <div class="input">
+          <app-icon name="link" />
+          <input id="figma" type="url" placeholder="https://www.figma.com/design/..."
+                 [value]="wizard.figmaUrl()" (input)="wizard.figmaUrl.set($any($event.target).value)" />
+        </div>
+        @if (urlError()) { <p class="error" role="alert">{{ urlError() }}</p> }
+        <p class="hint">Use a link with view access. Components, variables, and layout will be included.</p>
+      </div>
+    }
+    @case ('existing') {
+      <div class="panel field">
+        <label class="field-label" for="app">Existing application URL</label>
+        <div class="input">
+          <app-icon name="window" />
+          <input id="app" type="url" placeholder="https://your-app.com"
+                 [value]="wizard.appUrl()" (input)="wizard.appUrl.set($any($event.target).value)" />
+        </div>
+        @if (urlError()) { <p class="error" role="alert">{{ urlError() }}</p> }
+        <p class="hint">Public pages will be used as reference. Private areas can be added later.</p>
+      </div>
+    }
+    @case ('requirements') {
+      <label class="drop" [class.drag]="dragging()" (dragover)="$event.preventDefault(); dragging.set(true)"
+             (dragleave)="dragging.set(false)" (drop)="drop($event)">
+        <input type="file" accept=".pdf,.docx,.txt,.md" hidden (change)="onFiles($any($event.target).files)" />
+        <span class="drop-ico"><app-icon name="file" [size]="26" /></span>
+        <strong>Upload your concept document</strong>
+        @if (wizard.sourceFile(); as f) { <span class="picked">{{ f }}</span> }
+        @else { <span class="drop-sub">BRD, product brief, or requirements</span> }
+        <span class="meta">PDF, DOCX, TXT or MD · Up to 25 MB</span>
+      </label>
+    }
+    @case ('zip') {
+      <label class="drop" [class.drag]="dragging()" (dragover)="$event.preventDefault(); dragging.set(true)"
+             (dragleave)="dragging.set(false)" (drop)="drop($event)">
+        <input type="file" accept=".zip,.png,.jpg,.jpeg,.webp" hidden (change)="onFiles($any($event.target).files)" />
+        <span class="drop-ico"><app-icon name="upload" [size]="26" /></span>
+        <strong>Drop a ZIP or image here</strong>
+        @if (wizard.sourceFile(); as f) { <span class="picked">{{ f }}</span> }
+        @else { <span class="drop-sub">or <u>browse your device</u></span> }
+        <span class="meta">ZIP, PNG, JPG or WEBP · Up to 50 MB</span>
+      </label>
+    }
+    @default {
+      <div class="empty">
+        <app-icon name="layers" [size]="26" />
+        <strong>Select a source to get started</strong>
+        <span>Pick one of the options above, or click <button type="button" class="link" (click)="wizard.startNew()">New prototype</button> to begin with a ZIP or image.</span>
+      </div>
+    }
+  }
+
+  <div class="note">
+    <app-icon name="file" />
+    <div>
+      <strong>Supporting files can be added later</strong>
+      <span>Start with one source. Additional requirements and references can be attached after setup.</span>
+    </div>
+  </div>
+
+  <div class="card-foot">
+    <span>Your source stays private to this workspace.</span>
+    <button type="button" class="btn btn-primary" [disabled]="!type()" (click)="next()">Continue to tech stack <app-icon name="arrow" [size]="18" /></button>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+<section class="studio">
+  <div class="chat">
+    <div class="chat-head">
+      <span class="who"><i></i> AI Harness assistant</span>
+      <small>Prototype context on</small>
+    </div>
+    <div class="thread" #thread aria-live="polite">
+      @for (m of messages(); track $index) {
+        <div class="row" [class.me]="m.from === 'me'">
+          @if (m.from === 'ai') { <span class="bot"><app-icon name="sparkle" [size]="18" /></span> }
+          <p class="bubble">{{ m.text }}</p>
+        </div>
+      }
+    </div>
+    <div class="chips">
+      <button type="button" (click)="suggest('Improve hierarchy')">Improve hierarchy</button>
+      <button type="button" (click)="suggest('Add mobile view')">Add mobile view</button>
+    </div>
+    <form class="composer" (submit)="$event.preventDefault(); send()">
+      <textarea rows="2" placeholder="Describe a change…" aria-label="Describe a change"
+                [value]="draft()" (input)="draft.set($any($event.target).value)"
+                (keydown.enter)="$event.preventDefault(); send()"></textarea>
+      <button type="submit" class="send" aria-label="Send"><app-icon name="send" [size]="20" /></button>
+    </form>
+  </div>
+
+  <div class="preview-wrap">
+    <div class="bar">
+      <div class="seg" role="tablist" aria-label="Device">
+        @for (d of devices; track d.name) {
+          <button type="button" role="tab" [class.on]="device() === d.name" [attr.aria-selected]="device() === d.name" (click)="device.set(d.name)">{{ d.name }}</button>
+        }
+      </div>
+      <small>{{ current.size }} · {{ (view().scale * 100).toFixed(0) }}%</small>
+      <button type="button" class="btn btn-primary handoff" (click)="handedOff.set(true)">
+        {{ handedOff() ? 'Handoff queued' : 'Handoff' }} <app-icon name="rocket" [size]="20" />
+      </button>
+    </div>
+    <div class="stage" #stage>
+      <div class="vp" [style.width.px]="view().w * view().scale" [style.height.px]="view().h * view().scale">
+        <div class="device" [class.tablet]="device() === 'Tablet'" [class.phone]="device() === 'Mobile'"
+             [style.width.px]="view().w" [style.height.px]="view().h" [style.transform]="'scale(' + view().scale + ')'">
+          @if (device() === 'Mobile') { <span class="notch"></span> }
+          <div class="site">
+            <nav>
+              <img src="images/capgeminiBlue.svg" alt="Capgemini" />
+              <span class="links"><a>Solutions</a><a>Resources</a><a>About us</a></span>
+              <span class="get">Get started</span>
+              <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+            </nav>
+            <div class="hero">
+              <div class="copy">
+                <span class="kicker">Plan with confidence</span>
+                <h2 class="serif">A plan for today.<br />A promise for tomorrow.</h2>
+                <p>Guidance and solutions that help you protect what matters and prepare for what’s next.</p>
+                <span class="cta">Connect with an advisor →</span>
+              </div>
+              <div class="art" aria-hidden="true"><b class="o"></b><b class="g"></b><b class="p"></b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
